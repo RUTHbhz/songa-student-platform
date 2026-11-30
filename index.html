@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A community for discovering African student talent, projects and research.">
+  <title>Songa — African student talent in motion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Songa home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>songa<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#discover">Discover</a>
+      <a class="nav-link" href="#profiles">Student profiles</a>
+      <a class="nav-link" href="#community">Our community</a>
+    </nav>
+    <button class="button button-dark topbar-cta" id="open-publish" type="button">
+      <span aria-hidden="true">＋</span> Share your work
+    </button>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero section: the main value proposition and primary calls to action -->
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> AFRICAN STUDENT TALENT, ON THE MOVE</p>
+        <h1>Your ideas deserve<br>to <span>meet the world.</span></h1>
+        <p class="hero-description">Projects, research, dissertations and skills: showcase what you’re building, find teammates, and connect with employers, mentors and funders ready to help your ideas grow.</p>
+        <div class="hero-actions">
+          <button class="button button-dark" id="hero-publish" type="button">Showcase my work <span aria-hidden="true">↗</span></button>
+          <a class="text-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatar-stack" aria-hidden="true">
+            <span class="avatar avatar-peach">AM</span><span class="avatar avatar-lilac">SK</span><span class="avatar avatar-green">JN</span><span class="avatar avatar-yellow">+</span>
+          </div>
+          <p><strong id="member-count">0</strong> curious minds, building a growing community</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Colourful illustration of people creating together">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card art-card-top"><span class="art-icon">✳</span><span>AN IDEA<br>TAKES SHAPE</span></div>
+        <div class="art-sun"><span>✦</span></div>
+        <div class="art-person person-one"><span class="person-head"></span><span class="person-body"></span></div>
+        <div class="art-person person-two"><span class="person-head"></span><span class="person-body"></span></div>
+        <div class="art-card art-card-bottom"><span class="mini-bars"><i></i><i></i><i></i></span><span>COLLECTIVE<br>IMPACT</span></div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+        <div class="art-caption">Different talents.<br><strong>A future we shape together.</strong></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="How the community works">
+      <div class="stat"><strong>01</strong><span>Show what you can do</span></div>
+      <span class="stat-divider" aria-hidden="true"></span>
+      <div class="stat"><strong>02</strong><span>Meet your future collaborators</span></div>
+      <span class="stat-divider" aria-hidden="true"></span>
+      <div class="stat"><strong>03</strong><span>Turn ideas into action</span></div>
+      <div class="stat-note"><span class="note-star">✳</span> THE NEXT OPPORTUNITY<br>STARTS WITH A CONNECTION</div>
+    </section>
+
+    <!-- Student directory: skills and profiles are separate from project publications. -->
+    <section class="profiles-section" id="profiles">
+      <div class="section-heading profiles-heading">
+        <div>
+          <p class="eyebrow">MEET THE PEOPLE BEHIND THE IDEAS</p>
+          <h2>Find the right <span>student.</span></h2>
+        </div>
+        <button class="button button-dark" id="open-profile" type="button">＋ Create / edit my profile</button>
+      </div>
+
+      <div class="profile-tools">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search student profiles</span>
+          <input id="profile-search" type="search" placeholder="Search by name, skill or location…" autocomplete="off">
+        </label>
+        <button class="filter-chip selected" type="button" id="clear-profile-search">All profiles</button>
+      </div>
+
+      <div class="profile-grid" id="profile-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Discovery section: searchable and locally filterable student posts -->
+    <section class="projects-section" id="projects">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COMMUNITY SHOWCASE</p>
+          <h2>Big ideas are <span>taking root.</span></h2>
+        </div>
+        <button class="button button-outline" id="section-publish" type="button">＋ Add your work</button>
+      </div>
+
+      <div class="discovery-tools">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search projects or skills</span>
+          <input id="search-input" type="search" placeholder="A topic, a skill, a name…" autocomplete="off">
+          <kbd>Ctrl / ⌘ K</kbd>
+        </label>
+        <div class="filter-row" role="group" aria-label="Filter projects">
+          <button class="filter-chip selected" type="button" data-filter="All">Explore all <span id="all-count">0</span></button>
+          <button class="filter-chip" type="button" data-filter="Project">Projects</button>
+          <button class="filter-chip" type="button" data-filter="Research">Research</button>
+          <button class="filter-chip" type="button" data-filter="Thesis">Theses</button>
+          <button class="filter-chip" type="button" data-filter="Skill">Skills</button>
+          <button class="filter-chip" type="button" data-filter="Saved">Saved <span id="saved-count">0</span></button>
+        </div>
+      </div>
+
+      <div class="results-meta"><span id="results-label">Projects to discover</span><span class="sort-label">Made with purpose <span aria-hidden="true">✳</span></span></div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-icon">⌕</span>
+        <h3>No projects found just yet</h3>
+        <p>Try another search, or share your own work with the community.</p>
+        <button class="button button-dark" type="button" id="empty-publish">Share your work</button>
+      </div>
+    </section>
+
+    <section class="community-banner" id="community">
+      <div class="banner-stamp" aria-hidden="true"><span>✳</span><small>TOGETHER<br>WE GO<br>FURTHER</small></div>
+      <div>
+        <p class="eyebrow">THAT’S THE SONGA SPIRIT</p>
+        <h2>Good ideas grow stronger<br>when we build them <em>together.</em></h2>
+      </div>
+      <div class="banner-aside">
+        <p>Looking for a fresh perspective, a project partner, a job opportunity or someone who believes in your idea? Start by sharing what you do.</p>
+        <button class="button button-light" id="banner-publish" type="button">Join the movement <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">S</span><span>songa<span class="brand-dot">.</span></span></a>
+    <p>African student talent in motion.</p>
+    <span>Built for ideas that bring us together <span class="footer-heart">♥</span></span>
+  </footer>
+
+  <dialog class="publish-dialog" id="publish-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow">YOUR WORK DESERVES TO BE SEEN</p><h2 id="dialog-title">Share your <span>story.</span></h2></div>
+      <button class="close-button" id="close-dialog" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="dialog-intro">Introduce your work to the community. Fields marked with * are required.</p>
+    <form id="publish-form">
+      <div class="form-row">
+        <label>Your name *<input name="name" type="text" maxlength="40" placeholder="e.g. Amina" required></label>
+        <label>Your field
+          <select name="field" required>
+            <option value="Digital & tech">Digital & tech</option>
+            <option value="Education">Education</option>
+            <option value="Health">Health</option>
+            <option value="Agriculture & food">Agriculture & food</option>
+            <option value="Climate & environment">Climate & environment</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+            <option value="Creative arts">Creative arts</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+      </div>
+      <label>Title of your work *<input name="title" type="text" maxlength="70" placeholder="Give people a reason to learn more" required></label>
+      <div class="form-row">
+        <label>Type of work *
+          <select name="type" required>
+            <option value="Project">Project</option>
+            <option value="Research">Research</option>
+            <option value="Thesis">Thesis</option>
+            <option value="Skill">Skill</option>
+          </select>
+        </label>
+        <label>Your key skill<input name="skill" type="text" maxlength="35" placeholder="e.g. UX design"></label>
+      </div>
+      <label>Location (city, country)<input name="location" type="text" maxlength="60" placeholder="e.g. Kumasi, Ghana"></label>
+      <label>Tell us about it *<textarea name="description" rows="3" maxlength="240" placeholder="What local challenge are you addressing? What stage are you at?" required></textarea><span class="field-hint">240 characters maximum</span></label>
+      <label>How can people reach you? *<input name="email" type="email" maxlength="100" placeholder="you@example.com" required></label>
+      <p class="privacy-note"><span aria-hidden="true">◇</span> Student prototype: your posts are saved only in this browser.</p>
+      <button class="button button-dark submit-button" type="submit">Publish my work <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="publish-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow">YOUR STUDENT IDENTITY</p><h2 id="profile-dialog-title">Create or edit <span>your profile.</span></h2></div>
+      <button class="close-button" id="close-profile-dialog" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="dialog-intro">Show your skills, interests and availability to potential teammates, employers and funders.</p>
+    <form id="profile-form">
+      <div class="form-row">
+        <label>Your name *<input name="name" type="text" maxlength="40" placeholder="e.g. Amina Okoro" required></label>
+        <label>Location *<input name="location" type="text" maxlength="60" placeholder="e.g. Lubumbashi, DRC" required></label>
+      </div>
+      <div class="form-row">
+        <label>Field / major *<input name="field" type="text" maxlength="40" placeholder="e.g. Computer Science" required></label>
+        <label>Study level<input name="level" type="text" maxlength="40" placeholder="e.g. Final year"></label>
+      </div>
+      <label>Skills *<input name="skills" type="text" maxlength="140" placeholder="e.g. UX design, JavaScript, Research" required></label>
+      <label>Short bio *<textarea name="bio" rows="4" maxlength="300" placeholder="Introduce yourself and describe what you would like to work on." required></textarea><span class="field-hint">300 characters maximum</span></label>
+      <label>Looking for<select name="lookingFor">
+        <option value="Job opportunities">Job opportunities</option>
+        <option value="Project collaborators">Project collaborators</option>
+        <option value="Internships">Internships</option>
+        <option value="Investors / mentors">Investors / mentors</option>
+        <option value="Research partners">Research partners</option>
+      </select></label>
+      <label>Contact email *<input name="email" type="email" maxlength="100" placeholder="you@example.com" required></label>
+      <div class="profile-actions">
+        <button class="button button-outline" id="delete-profile" type="button" hidden>Delete profile</button>
+        <button class="button button-dark submit-button" type="submit">Save my profile <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
