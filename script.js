@@ -2,7 +2,8 @@ const STORAGE_KEYS = {
   projects: 'elan-projects-v1',
   saved: 'elan-saved-v1',
   profiles: 'songa-profiles-v1',
-  ownProfile: 'songa-own-profile-v1'
+  ownProfile: 'songa-own-profile-v1',
+  requests: 'songa-join-requests-v1'
 };
 
 const demoProjects = [
@@ -18,7 +19,15 @@ const demoProjects = [
     skill: 'Learning design',
     email: 'amina@example.com',
     color: 'green',
-    avatar: 'avatar-green'
+    avatar: 'avatar-green',
+    stage: 'School pilot',
+    impact: 'Junior high learners can practise science with materials their schools already have, even when the internet is down.',
+    needs: ['Science facilitator', 'Illustrator'],
+    participants: [
+      { name: 'Amina O.', initials: 'AO', role: 'Project lead', avatar: 'avatar-green' },
+      { name: 'Kwame A.', initials: 'KA', role: 'Workshop facilitator', avatar: 'avatar-yellow' },
+      { name: 'Lea M.', initials: 'LM', role: 'Lesson writer', avatar: 'avatar-peach' }
+    ]
   },
   {
     id: 'demo-2',
@@ -32,7 +41,15 @@ const demoProjects = [
     skill: 'Community research',
     email: 'sarah@example.com',
     color: 'pink',
-    avatar: 'avatar-peach'
+    avatar: 'avatar-peach',
+    stage: 'Field study',
+    impact: 'Support programmes can reach women in informal markets earlier, using evidence from the traders themselves.',
+    needs: ['Interviewer', 'Data analyst'],
+    participants: [
+      { name: 'Sarah K.', initials: 'SK', role: 'Lead researcher', avatar: 'avatar-peach' },
+      { name: 'Efua M.', initials: 'EM', role: 'Market interviewer', avatar: 'avatar-lilac' },
+      { name: 'Kojo S.', initials: 'KS', role: 'Data analyst', avatar: 'avatar-green' }
+    ]
   },
   {
     id: 'demo-3',
@@ -46,7 +63,14 @@ const demoProjects = [
     skill: 'GIS mapping',
     email: 'jules@example.com',
     color: 'lilac',
-    avatar: 'avatar-lilac'
+    avatar: 'avatar-lilac',
+    stage: 'Thesis',
+    impact: 'Residents get shaded walking options for hotter months instead of relying on the most exposed routes.',
+    needs: ['GIS assistant'],
+    participants: [
+      { name: 'Jules N.', initials: 'JN', role: 'Author', avatar: 'avatar-lilac' },
+      { name: 'Aline U.', initials: 'AU', role: 'Field mapper', avatar: 'avatar-green' }
+    ]
   },
   {
     id: 'demo-4',
@@ -60,7 +84,15 @@ const demoProjects = [
     skill: 'Circular economy',
     email: 'mariam@example.com',
     color: 'blue',
-    avatar: 'avatar-blue'
+    avatar: 'avatar-blue',
+    stage: 'Campus pilot',
+    impact: 'Plastic collected on campus becomes durable products, so useful material stays in local circulation.',
+    needs: ['Materials tester', 'Outreach lead'],
+    participants: [
+      { name: 'Mariam D.', initials: 'MD', role: 'Project lead', avatar: 'avatar-blue' },
+      { name: 'Peter O.', initials: 'PO', role: 'Materials', avatar: 'avatar-yellow' },
+      { name: 'Wanjiku N.', initials: 'WN', role: 'Campus outreach', avatar: 'avatar-peach' }
+    ]
   },
   {
     id: 'demo-5',
@@ -74,7 +106,15 @@ const demoProjects = [
     skill: 'UX design',
     email: 'fatou@example.com',
     color: 'yellow',
-    avatar: 'avatar-yellow'
+    avatar: 'avatar-yellow',
+    stage: 'Prototype',
+    impact: 'Young people can record and share Wolof and Pulaar stories in a format that is easy to pass on.',
+    needs: ['Audio editor', 'Community storyteller'],
+    participants: [
+      { name: 'Fatou B.', initials: 'FB', role: 'Designer & author', avatar: 'avatar-yellow' },
+      { name: 'Ibrahima S.', initials: 'IS', role: 'Audio', avatar: 'avatar-green' },
+      { name: 'Awa D.', initials: 'AD', role: 'Story collection', avatar: 'avatar-lilac' }
+    ]
   },
   {
     id: 'demo-6',
@@ -88,7 +128,14 @@ const demoProjects = [
     skill: 'Illustration',
     email: 'nadia@example.com',
     color: 'peach',
-    avatar: 'avatar-peach'
+    avatar: 'avatar-peach',
+    stage: 'Open to collaborate',
+    impact: 'Clear visuals help families act on trusted health advice without needing a long leaflet or a clinic visit.',
+    needs: ['Health reviewer', 'Translator'],
+    participants: [
+      { name: 'Nadia T.', initials: 'NT', role: 'Illustrator', avatar: 'avatar-peach' },
+      { name: 'Brian K.', initials: 'BK', role: 'Health reviewer', avatar: 'avatar-green' }
+    ]
   },
   {
     id: 'demo-7',
@@ -102,7 +149,15 @@ const demoProjects = [
     skill: 'Animation',
     email: 'grace@example.com',
     color: 'green',
-    avatar: 'avatar-green'
+    avatar: 'avatar-green',
+    stage: 'In production',
+    impact: 'Young audiences see Kinshasa neighbourhood stories on screen, told by students who live there.',
+    needs: ['Animator', 'Writer'],
+    participants: [
+      { name: 'Grâce N.', initials: 'GN', role: 'Director', avatar: 'avatar-green' },
+      { name: 'Patrick M.', initials: 'PM', role: 'Animator', avatar: 'avatar-lilac' },
+      { name: 'Chantal B.', initials: 'CB', role: 'Writer', avatar: 'avatar-yellow' }
+    ]
   }
 ];
 
@@ -132,6 +187,9 @@ const profileSearch = document.querySelector('#profile-search');
 const profileDialog = document.querySelector('#profile-dialog');
 const profileForm = document.querySelector('#profile-form');
 const deleteProfileButton = document.querySelector('#delete-profile');
+const projectPage = document.querySelector('#project-page');
+const siteMain = document.querySelector('#main-content');
+const siteFooter = document.querySelector('.footer');
 
 function readStorage(key, fallback) {
   try {
@@ -157,8 +215,11 @@ function saveStorage(key, value) {
 let userProjects = readStorage(STORAGE_KEYS.projects, []);
 let savedProjects = readStorage(STORAGE_KEYS.saved, []);
 let ownProfile = readStorage(STORAGE_KEYS.ownProfile, null);
+let joinRequests = readStorage(STORAGE_KEYS.requests, {});
+let listScroll = 0;
 if (!Array.isArray(userProjects)) userProjects = [];
 if (!Array.isArray(savedProjects)) savedProjects = [];
+if (!joinRequests || typeof joinRequests !== 'object' || Array.isArray(joinRequests)) joinRequests = {};
 // Convert posts created in the earlier French version into English labels.
 const legacyTypes = { Projet: 'Project', Recherche: 'Research', Mémoire: 'Thesis', Compétence: 'Skill' };
 const legacyFields = {
@@ -221,6 +282,49 @@ function renderProfiles() {
   }
 }
 
+function asList(value, fallback) {
+  if (Array.isArray(value) && value.length) return value;
+  if (typeof value === 'string' && value.trim()) {
+    return value.split(',').map(item => item.trim()).filter(Boolean);
+  }
+  return fallback;
+}
+
+function projectTeam(project) {
+  if (Array.isArray(project.participants) && project.participants.length) return project.participants;
+  return [{
+    name: project.name,
+    initials: project.initials,
+    role: 'Project lead',
+    avatar: project.avatar || 'avatar-green'
+  }];
+}
+
+function projectNeeds(project) {
+  return asList(project.needs, ['Collaborator']);
+}
+
+function projectStage(project) {
+  if (project.stage) return project.stage;
+  if (project.type === 'Thesis') return 'In progress';
+  if (project.type === 'Research') return 'Study';
+  if (project.type === 'Skill') return 'Open to collaborate';
+  return 'Early stage';
+}
+
+function projectImpact(project) {
+  return project.impact || project.description;
+}
+
+function requestsFor(projectId) {
+  return Array.isArray(joinRequests[projectId]) ? joinRequests[projectId] : [];
+}
+
+function projectIdFromHash() {
+  const match = location.hash.match(/^#project=(.+)$/);
+  return match ? decodeURIComponent(match[1]) : '';
+}
+
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     '&': '&amp;',
@@ -246,7 +350,7 @@ function renderProjects() {
     const avatarClass = project.avatar || avatarColors[index % avatarColors.length];
     const initials = project.initials || project.name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase();
     return `
-      <article class="project-card">
+      <article class="project-card" data-open="${escapeHTML(project.id)}" tabindex="0" aria-label="Open project: ${escapeHTML(project.title)}">
         <div class="card-visual visual-${escapeHTML(project.color || 'green')}">
           <span class="visual-shape shape-a" aria-hidden="true"></span>
           <span class="visual-shape shape-b" aria-hidden="true"></span>
@@ -258,7 +362,8 @@ function renderProjects() {
           <p class="card-field">${escapeHTML(project.location ? `${project.field} · ${project.location}` : project.field)}</p>
           <h3>${escapeHTML(project.title)}</h3>
           <p class="card-description">${escapeHTML(project.description)}</p>
-          <div class="card-tags"><span class="card-tag">${escapeHTML(project.skill || project.type)}</span><span class="card-tag">Open to connect</span></div>
+          <div class="card-tags"><span class="card-tag">${escapeHTML(project.skill || project.type)}</span><span class="card-tag">${projectTeam(project).length} ${projectTeam(project).length === 1 ? 'participant' : 'participants'}</span></div>
+          <p class="open-project">View team and impact <span aria-hidden="true">↗</span></p>
           <div class="card-footer">
             <div class="student-info">
               <span class="student-avatar ${escapeHTML(avatarClass)}">${escapeHTML(initials)}</span>
@@ -411,6 +516,15 @@ form.addEventListener('submit', event => {
     description: formData.get('description').trim(),
     skill: formData.get('skill').trim() || 'Emerging talent',
     email: formData.get('email').trim(),
+    impact: formData.get('impact').trim(),
+    needs: asList(formData.get('needs'), ['Collaborator']),
+    stage: formData.get('type') === 'Thesis' ? 'In progress' : formData.get('type') === 'Research' ? 'Study' : formData.get('type') === 'Skill' ? 'Open to collaborate' : 'Early stage',
+    participants: [{
+      name,
+      initials: name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase(),
+      role: 'Project lead',
+      avatar: avatarColors[userProjects.length % avatarColors.length]
+    }],
     color: ['green', 'pink', 'lilac', 'blue', 'yellow', 'peach'][userProjects.length % 6],
     avatar: avatarColors[userProjects.length % avatarColors.length]
   };
@@ -442,23 +556,209 @@ document.querySelector('.filter-row').addEventListener('click', event => {
 
 searchInput.addEventListener('input', renderProjects);
 
+function renderProjectPage(project) {
+  const team = projectTeam(project);
+  const needs = projectNeeds(project);
+  const requests = requestsFor(project.id);
+  const facts = [project.type, projectStage(project), project.field, project.location, project.skill].filter(Boolean);
+
+  projectPage.innerHTML = `
+    <button class="back-button" type="button" data-back>← Back to projects</button>
+    <p class="project-kicker">${escapeHTML(project.type)} · ${escapeHTML(project.location || project.field)}</p>
+    <h1>${escapeHTML(project.title)}</h1>
+    <div class="project-facts">${facts.map(fact => `<span>${escapeHTML(fact)}</span>`).join('')}</div>
+    <div class="project-layout">
+      <div>
+        <section class="detail-block">
+          <h2>About this work</h2>
+          <p class="detail-copy">${escapeHTML(project.description)}</p>
+        </section>
+        <section class="detail-block">
+          <div class="impact-box">
+            <small>SHORT IMPACT</small>
+            <p>${escapeHTML(projectImpact(project))}</p>
+          </div>
+        </section>
+        <section class="detail-block">
+          <h2>Open roles</h2>
+          <ul class="role-list">${needs.map(role => `<li>${escapeHTML(role)}</li>`).join('')}</ul>
+        </section>
+        <section class="detail-block">
+          <h2>Participants <span class="participant-count">${team.length + requests.length}</span></h2>
+          <ul class="participant-list">
+            ${team.map(person => `
+              <li>
+                <span class="participant-avatar ${escapeHTML(person.avatar || 'avatar-green')}">${escapeHTML(person.initials || person.name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase())}</span>
+                <span class="participant-meta"><strong>${escapeHTML(person.name)}</strong><span>${escapeHTML(person.role || 'Participant')}</span></span>
+                <em class="member-status">Team</em>
+              </li>`).join('')}
+            ${requests.map(request => `
+              <li>
+                <span class="participant-avatar avatar-yellow">${escapeHTML(request.initials)}</span>
+                <span class="participant-meta"><strong>${escapeHTML(request.name)}</strong><span>${escapeHTML(request.role)}</span></span>
+                <em class="member-status pending">Request sent</em>
+              </li>`).join('')}
+          </ul>
+        </section>
+        <section class="detail-block">
+          <h2>Project lead</h2>
+          <p class="detail-copy">${escapeHTML(project.name)} · ${escapeHTML(project.email)}</p>
+          <a class="contact-link" href="mailto:${encodeURIComponent(project.email).replace(/%40/gi, '@')}?subject=${encodeURIComponent(`About: ${project.title}`)}">Email ${escapeHTML(project.name)} ↗</a>
+        </section>
+      </div>
+      <aside class="join-panel">
+        <p class="eyebrow">JOIN THE TEAM</p>
+        <h2>Request to join</h2>
+        <p class="dialog-intro">Tell the team how you can help. Your request stays in this browser, with the rest of the prototype.</p>
+        <form id="join-form">
+          <label>Your name *<input name="name" type="text" maxlength="40" required placeholder="e.g. Amina"></label>
+          <label>Email *<input name="email" type="email" maxlength="100" required placeholder="you@example.com"></label>
+          <label>Role you can take *<input name="role" type="text" maxlength="40" required placeholder="e.g. ${escapeHTML(needs[0] || 'Collaborator')}"></label>
+          <label>Why you want to join *<textarea name="message" rows="3" maxlength="240" required placeholder="What can you contribute?"></textarea></label>
+          <button class="button button-dark submit-button" type="submit">Send my request <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="join-note">The project lead can be reached at ${escapeHTML(project.email)}. This demo does not send the request to a server.</p>
+        ${requests.length ? `<ul class="request-list">${requests.map(request => `
+          <li>
+            <strong>${escapeHTML(request.name)} · ${escapeHTML(request.role)}</strong>
+            <span>${escapeHTML(request.email)} · ${escapeHTML(request.date)}</span>
+            <p>${escapeHTML(request.message)}</p>
+          </li>`).join('')}</ul>` : ''}
+      </aside>
+    </div>`;
+}
+
+function openProject(id, fromHistory = false) {
+  const project = allProjects().find(item => item.id === id);
+  if (!project) {
+    if (projectIdFromHash()) history.replaceState({ view: 'list' }, '', location.pathname + location.search);
+    showToast('This project could not be found.');
+    return;
+  }
+  if (!document.body.classList.contains('view-project')) listScroll = window.scrollY;
+  if (!fromHistory) {
+    history.pushState({ view: 'project', id }, '', `#project=${encodeURIComponent(id)}`);
+  }
+  renderProjectPage(project);
+  siteMain.hidden = true;
+  siteFooter.hidden = true;
+  projectPage.hidden = false;
+  document.body.classList.add('view-project');
+  window.scrollTo(0, 0);
+  const backButton = projectPage.querySelector('[data-back]');
+  if (backButton) backButton.focus();
+}
+
+function closeProject(fromHistory = false) {
+  const wasOpen = !projectPage.hidden;
+  projectPage.hidden = true;
+  projectPage.innerHTML = '';
+  siteMain.hidden = false;
+  siteFooter.hidden = false;
+  document.body.classList.remove('view-project');
+  if (!fromHistory && projectIdFromHash()) {
+    history.pushState({ view: 'list' }, '', location.pathname + location.search);
+  }
+  if (wasOpen) window.scrollTo(0, listScroll);
+}
+
 grid.addEventListener('click', event => {
   const button = event.target.closest('[data-save]');
-  if (!button) return;
-  const projectId = button.dataset.save;
-  const isSaved = savedProjects.includes(projectId);
-  const updatedSaved = isSaved
-    ? savedProjects.filter(id => id !== projectId)
-    : [...savedProjects, projectId];
+  if (button) {
+    const projectId = button.dataset.save;
+    const isSaved = savedProjects.includes(projectId);
+    const updatedSaved = isSaved
+      ? savedProjects.filter(id => id !== projectId)
+      : [...savedProjects, projectId];
 
-  if (!saveStorage(STORAGE_KEYS.saved, updatedSaved)) return;
-  savedProjects = updatedSaved;
-  renderProjects();
-  showToast(isSaved ? 'Removed from your saved projects.' : 'Added to your saved projects.');
+    if (!saveStorage(STORAGE_KEYS.saved, updatedSaved)) return;
+    savedProjects = updatedSaved;
+    renderProjects();
+    showToast(isSaved ? 'Removed from your saved projects.' : 'Added to your saved projects.');
+    return;
+  }
+
+  if (event.target.closest('a')) return;
+  const card = event.target.closest('[data-open]');
+  if (!card) return;
+  openProject(card.dataset.open);
+});
+
+grid.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  if (event.target.closest('a, button')) return;
+  const card = event.target.closest('[data-open]');
+  if (!card) return;
+  event.preventDefault();
+  openProject(card.dataset.open);
+});
+
+projectPage.addEventListener('click', event => {
+  if (event.target.closest('[data-back]')) closeProject();
+});
+
+projectPage.addEventListener('submit', event => {
+  if (event.target.id !== 'join-form') return;
+  event.preventDefault();
+  const formElement = event.target;
+  if (!formElement.reportValidity()) return;
+
+  const projectId = projectIdFromHash();
+  const project = allProjects().find(item => item.id === projectId);
+  if (!project) return;
+
+  const data = new FormData(formElement);
+  const email = data.get('email').trim().toLocaleLowerCase('en');
+  const existing = requestsFor(projectId);
+  if (existing.some(request => request.email.toLocaleLowerCase('en') === email)) {
+    showToast('A request from this email is already on this project.');
+    return;
+  }
+
+  const name = data.get('name').trim();
+  const request = {
+    id: `req-${Date.now()}`,
+    name,
+    initials: name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase(),
+    email,
+    role: data.get('role').trim(),
+    message: data.get('message').trim(),
+    date: new Date().toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })
+  };
+  const updated = { ...joinRequests, [projectId]: [...existing, request] };
+  if (!saveStorage(STORAGE_KEYS.requests, updated)) return;
+  joinRequests = updated;
+  const scrollY = window.scrollY;
+  renderProjectPage(project);
+  window.scrollTo(0, scrollY);
+  showToast('Your request to join was saved for this project.');
+});
+
+document.querySelectorAll('a.brand, a[href="#discover"], a[href="#profiles"], a[href="#community"], a[href="#projects"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (projectPage.hidden) return;
+    event.preventDefault();
+    const href = link.getAttribute('href');
+    closeProject();
+    if (href && href.startsWith('#') && href.length > 1) {
+      document.querySelector(href)?.scrollIntoView();
+    }
+  });
+});
+
+window.addEventListener('popstate', () => {
+  const id = projectIdFromHash();
+  if (id) openProject(id, true);
+  else closeProject(true);
 });
 
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !projectPage.hidden && !dialog.open && !profileDialog.open) {
+    closeProject();
+    return;
+  }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if (!projectPage.hidden) return;
     event.preventDefault();
     searchInput.focus();
     searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -467,3 +767,4 @@ document.addEventListener('keydown', event => {
 
 renderProjects();
 renderProfiles();
+if (projectIdFromHash()) openProject(projectIdFromHash(), true);
