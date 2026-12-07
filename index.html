@@ -178,6 +178,8 @@
       </div>
       <label>Location (city, country)<input name="location" type="text" maxlength="60" placeholder="e.g. Kumasi, Ghana"></label>
       <label>Tell us about it *<textarea name="description" rows="3" maxlength="240" placeholder="What local challenge are you addressing? What stage are you at?" required></textarea><span class="field-hint">240 characters maximum</span></label>
+      <label>Short impact *<textarea name="impact" rows="2" maxlength="180" placeholder="What changes for people if this work succeeds?" required></textarea><span class="field-hint">180 characters maximum</span></label>
+      <label>Roles you need<input name="needs" type="text" maxlength="80" placeholder="e.g. Designer, Field researcher"></label>
       <label>How can people reach you? *<input name="email" type="email" maxlength="100" placeholder="you@example.com" required></label>
       <p class="privacy-note"><span aria-hidden="true">◇</span> Student prototype: your posts are saved only in this browser.</p>
       <button class="button button-dark submit-button" type="submit">Publish my work <span aria-hidden="true">↗</span></button>
@@ -215,6 +217,8 @@
       </div>
     </form>
   </dialog>
+
+  <section class="project-page" id="project-page" hidden></section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
